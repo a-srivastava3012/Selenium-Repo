@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    testng.xml — configures HOW TestNG runs your tests.
+
+    This is the file that Maven Surefire Plugin reads
+    when you run: mvn test
+
+    Key settings:
+    - parallel: run tests concurrently or sequentially
+    - thread-count: how many browser windows simultaneously
+    - classes: which test runner classes to run
+-->
+
+<suite name="Aashi SDET Test Suite" verbose="1"
+       parallel="methods" thread-count="1">
+
+    <!--
+        parallel="methods" with thread-count="1" = sequential (safe to start)
+        parallel="methods" with thread-count="3" = 3 browsers at once (parallel)
+
+        When you're ready for parallel:
+        1. Change thread-count="3"
+        2. Change @DataProvider(parallel = true) in TestRunner.java
+        3. Ensure DriverManager uses ThreadLocal (already done)
+    -->
+
+    <listeners>
+        <!-- Allure listener: captures test results for Allure report -->
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <test name="Login Tests">
+        <classes>
+            <class name="com.aashi.runners.TestRunner"/>
+        </classes>
+    </test>
+
+</suite>

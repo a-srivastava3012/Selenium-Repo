@@ -1,0 +1,18 @@
+2026-05-13 21:18:12 [main] INFO  com.aashi.hooks.Hooks — ══════════════════════════════════════════
+2026-05-13 21:18:12 [main] INFO  com.aashi.hooks.Hooks — STARTING SCENARIO: User can log out after login
+2026-05-13 21:18:12 [main] INFO  com.aashi.hooks.Hooks — TAGS: [@smoke]
+2026-05-13 21:18:12 [main] INFO  com.aashi.hooks.Hooks — ══════════════════════════════════════════
+2026-05-13 21:18:12 [main] INFO  com.aashi.utils.DriverManager — Initialising chrome browser. Headless: false
+2026-05-13 21:18:14 [main] INFO  com.aashi.utils.DriverManager — Browser started: chrome
+2026-05-13 21:18:14 [main] INFO  com.aashi.pages.BasePage — Initialised page: LoginPage
+2026-05-13 21:18:14 [main] INFO  com.aashi.pages.BasePage — Initialised page: HomePage
+2026-05-13 21:18:14 [main] INFO  com.aashi.pages.BasePage — Opening URL: https://the-internet.herokuapp.com/login
+2026-05-13 21:18:18 [main] INFO  com.aashi.stepdefinitions.LoginSteps — User is on login page. Title: The Internet
+2026-05-13 21:18:18 [main] INFO  com.aashi.pages.BasePage — Entering username: tomsmith
+2026-05-13 21:18:18 [main] INFO  com.aashi.pages.BasePage — Entering password
+2026-05-13 21:18:18 [main] INFO  com.aashi.pages.BasePage — Clicking login button
+2026-05-13 21:18:19 [main] INFO  com.aashi.pages.BasePage — Clicking logout
+2026-05-13 21:18:20 [main] INFO  com.aashi.hooks.Hooks — ══════════════════════════════════════════
+2026-05-13 21:18:20 [main] INFO  com.aashi.hooks.Hooks — FINISHED SCENARIO: User can log out after login — STATUS: PASSED
+2026-05-13 21:18:20 [main] INFO  com.aashi.utils.DriverManager — Closing browser
+2026-05-13 21:18:20 [main] INFO  com.aashi.hooks.Hooks — ══════════════════════════════════════════

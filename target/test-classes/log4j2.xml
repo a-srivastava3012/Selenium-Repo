@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    log4j2.xml — configures how logs appear in console and in files.
+
+    Log levels (lowest to highest detail):
+    TRACE → DEBUG → INFO → WARN → ERROR → FATAL
+
+    Setting level="INFO" means: show INFO, WARN, ERROR, FATAL
+    (TRACE and DEBUG are hidden — too verbose for daily use)
+-->
+<Configuration status="WARN">
+    <Appenders>
+
+        <!-- Console output: what you see in IntelliJ / terminal -->
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout
+                pattern="%d{HH:mm:ss} [%t] %-5level %logger{1} — %msg%n"/>
+            <!--
+                Pattern explained:
+                %d{HH:mm:ss}  → time: 09:45:23
+                [%t]          → thread name: [main] or [Thread-1]
+                %-5level      → log level: INFO, WARN, ERROR (padded to 5 chars)
+                %logger{1}    → class name: DriverManager, LoginPage
+                %msg          → your log message
+                %n            → new line
+            -->
+        </Console>
+
+        <!-- File output: logs saved to file for debugging later -->
+        <File name="FileAppender" fileName="target/logs/test-execution.log" append="false">
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %logger{36} — %msg%n"/>
+        </File>
+
+    </Appenders>
+
+    <Loggers>
+        <!-- Root logger: applies to ALL classes -->
+        <Root level="INFO">
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="FileAppender"/>
+        </Root>
+
+        <!-- Selenium internal logs: too noisy, reduce to WARN -->
+        <Logger name="org.openqa.selenium" level="WARN" additivity="false">
+            <AppenderRef ref="ConsoleAppender"/>
+        </Logger>
+
+        <!-- Your framework: show DEBUG level for more detail during development -->
+        <Logger name="com.aashi" level="INFO" additivity="false">
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="FileAppender"/>
+        </Logger>
+    </Loggers>
+</Configuration>
